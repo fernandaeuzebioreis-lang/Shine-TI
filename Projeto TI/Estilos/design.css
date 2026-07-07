@@ -1,0 +1,332 @@
+/* =========================================
+   SHINE TI — style.css
+   Organizado por seção para facilitar o estudo
+   ========================================= */
+
+
+/* -----------------------------------------
+   1. FONTES (Google Fonts)
+   Cole este link no <head> do seu HTML:
+   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+----------------------------------------- */
+
+
+/* -----------------------------------------
+   2. VARIÁVEIS DE COR
+   Defina uma vez, use em todo o arquivo
+----------------------------------------- */
+:root {
+  --azul-escuro:   #0d1b2a;
+  --azul-medio:    #1e6fbf;
+  --ciano:         #00c2cb;
+  --branco:        #f5f9ff;
+  --cinza-suave:   #e8eef6;
+  --texto-escuro:  #1a1a2e;
+  --texto-claro:   rgba(255, 255, 255, 0.75);
+}
+
+
+/* -----------------------------------------
+   3. RESET GERAL
+   Zera espaçamentos padrão do navegador
+----------------------------------------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth; /* scroll suave ao clicar nas abas */
+}
+
+
+/* -----------------------------------------
+   4. BODY
+   Fonte e cor base da página inteira
+----------------------------------------- */
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: var(--branco);
+  color: var(--texto-escuro);
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+
+/* -----------------------------------------
+   5. TÍTULOS
+   h1 usado no hero, h2 em cada seção
+----------------------------------------- */
+h1, h2, h3 {
+  font-family: 'Space Grotesk', sans-serif;
+  line-height: 1.2;
+}
+
+h1 {
+  font-size: 2.8rem;
+  color: #ffffff;
+  margin-bottom: 1rem;
+}
+
+h2 {
+  font-size: 2rem;
+  color: var(--azul-escuro);
+  margin-bottom: 1rem;
+}
+
+h3 {
+  font-size: 1.2rem;
+  color: var(--azul-escuro);
+  margin-bottom: 0.5rem;
+}
+
+
+/* -----------------------------------------
+   6. HEADER E NAVEGAÇÃO (abas do menu)
+----------------------------------------- */
+header {
+  background-color: var(--azul-escuro);
+  position: sticky;        /* fica fixo no topo ao rolar */
+  top: 0;
+  z-index: 100;            /* fica na frente de tudo */
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
+}
+
+nav {
+  display: flex;           /* coloca os links lado a lado */
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.2rem 2rem;
+  max-width: 1100px;
+  margin: 0 auto;          /* centraliza o nav na tela */
+}
+
+/* Nome/logo da empresa no nav */
+nav a:first-child {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #ffffff;
+  text-decoration: none;
+}
+
+/* Links das abas */
+nav a {
+  color: var(--texto-claro);
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.95rem;
+  padding: 0.4rem 0.8rem;
+  border-radius: 6px;
+  transition: color 0.2s, background 0.2s; /* animação suave no hover */
+}
+
+nav a:hover {
+  color: var(--ciano);
+  background-color: rgba(0, 194, 203, 0.1);
+}
+
+
+/* -----------------------------------------
+   7. SEÇÕES — espaçamento padrão
+----------------------------------------- */
+section {
+  padding: 80px 2rem;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* Seção de fundo alternado (cinza suave) */
+#servicos {
+  max-width: 100%;         /* ocupa a tela toda */
+  background-color: var(--cinza-suave);
+  padding: 80px 2rem;
+}
+
+/* Centraliza o conteúdo interno do #servicos */
+#servicos .conteudo {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+
+/* -----------------------------------------
+   8. HERO — seção de início
+----------------------------------------- */
+#inicio {
+  min-height: 100vh;       /* ocupa a tela inteira */
+  max-width: 100%;
+  background: linear-gradient(135deg, var(--azul-escuro) 0%, var(--azul-medio) 100%);
+  display: flex;
+  align-items: center;
+  padding: 80px 2rem;
+}
+
+#inicio .conteudo {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+#inicio p {
+  color: var(--texto-claro);
+  font-size: 1.1rem;
+  max-width: 520px;
+  margin-bottom: 2rem;
+}
+
+/* Link "Fale conosco" estilizado como botão */
+#inicio a {
+  background-color: var(--ciano);
+  color: var(--azul-escuro);
+  font-weight: 700;
+  padding: 0.8rem 2rem;
+  border-radius: 8px;
+  text-decoration: none;
+  display: inline-block;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+#inicio a:hover {
+  transform: translateY(-2px);  /* sobe levemente */
+  box-shadow: 0 8px 20px rgba(0, 194, 203, 0.4);
+}
+
+
+/* -----------------------------------------
+   9. SOBRE
+----------------------------------------- */
+#sobre p {
+  color: #555555;
+  max-width: 680px;
+}
+
+
+/* -----------------------------------------
+   10. SERVIÇOS — lista estilizada
+----------------------------------------- */
+#servicos h2 {
+  text-align: center;
+  margin-bottom: 2.5rem;
+}
+
+#servicos ul {
+  list-style: none;        /* remove as bolinhas padrão */
+  display: flex;           /* coloca os itens lado a lado */
+  flex-wrap: wrap;         /* quebra linha se não couber */
+  gap: 1.5rem;
+  justify-content: center;
+}
+
+#servicos li {
+  background-color: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.07);
+  border-radius: 12px;
+  padding: 1.5rem 2rem;
+  font-weight: 600;
+  color: var(--azul-escuro);
+  font-size: 0.95rem;
+  min-width: 220px;
+  text-align: center;
+  transition: transform 0.2s, box-shadow 0.2s;
+  cursor: default;
+}
+
+#servicos li:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px rgba(13, 27, 42, 0.1);
+}
+
+
+/* -----------------------------------------
+   11. CONTATO — formulário
+----------------------------------------- */
+#contato h2 {
+  margin-bottom: 1.5rem;
+}
+
+form {
+  display: flex;
+  flex-direction: column;  /* campos um embaixo do outro */
+  gap: 1rem;
+  max-width: 540px;
+}
+
+input,
+textarea {
+  padding: 0.75rem 1rem;
+  border: 1.5px solid #ccd6e0;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-family: 'Inter', sans-serif;
+  color: var(--texto-escuro);
+  background-color: #ffffff;
+  transition: border-color 0.2s;
+  outline: none;
+}
+
+input:focus,
+textarea:focus {
+  border-color: var(--azul-medio); /* borda azul ao clicar no campo */
+}
+
+textarea {
+  resize: vertical;        /* usuário pode redimensionar só verticalmente */
+  min-height: 130px;
+}
+
+button {
+  background-color: var(--azul-medio);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.95rem;
+  padding: 0.85rem;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.2s;
+}
+
+button:hover {
+  background-color: var(--ciano);
+  color: var(--azul-escuro);
+  transform: translateY(-2px);
+}
+
+
+/* -----------------------------------------
+   12. FOOTER
+----------------------------------------- */
+footer {
+  background-color: var(--azul-escuro);
+  color: var(--texto-claro);
+  text-align: center;
+  padding: 1.5rem 2rem;
+  font-size: 0.85rem;
+}
+
+
+/* -----------------------------------------
+   13. RESPONSIVIDADE (celular)
+   Ajustes para telas menores que 768px
+----------------------------------------- */
+@media (max-width: 768px) {
+  h1 { font-size: 2rem; }
+  h2 { font-size: 1.5rem; }
+
+  nav {
+    flex-direction: column; /* empilha logo e links */
+    gap: 1rem;
+    text-align: center;
+  }
+
+  #inicio {
+    min-height: auto;
+    padding: 60px 1.5rem;
+  }
+
+  #servicos ul {
+    flex-direction: column;
+    align-items: center;
+  }
+}
